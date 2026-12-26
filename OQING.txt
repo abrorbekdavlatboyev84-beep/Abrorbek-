@@ -1,0 +1,244 @@
+ABROR AI v7.0 — MOBILITY EDITION
+Windows 11 / 8 GB RAM / Intel grafikasi / Shaxsiy AI
+=====================================================
+
+YANGI ANDROID ILOVASI VA BULUT: avval BOSHLASH.txt ni o'qing.
+
+TEZKOR BOSHLASH: V7 MOBILITY (Windows FLOW bazasi)
+1. Eski ABROR AI'ni yoping. Arxivni to'liq yangi papkaga chiqaring.
+2. START_V7.bat ni oching. Qwen3:1.7b modeli saqlanadi.
+3. Standart FLOW profilida model kichik bo'lsa va so'rov oldidan
+   RAM yetarli bo'lsa, javobdan so'ng 120 soniya RAMda qoladi.
+   Bu keyingi savolda qayta yuklashni kamaytiradi.
+   RAM 87% dan ortiq band yoki 900 MiB dan kam bo'sh bo'lsa,
+   model darhol chiqariladi. Katta modellar ham darhol chiqariladi.
+   RAM holati ish davomida o'zgarishi mumkin; kerak bo'lsa
+   Model RAM'ini bo'shatish tugmasini bosing.
+4. Modelni tayyorlash tugmasi bilan kichik modelni oldindan
+   RAMga yuklash mumkin (internetdan qayta yuklab olmaydi).
+5. Tabiiy suhbat rejimi: 1–4 jumla, kam takror, odatiy ovozli
+   savollarda qisqa token limiti. Batafsil savol, kod va misollar
+   uchun limit yuqoriroq. So'zlar va javob aniqligi modelga bog'liq.
+6. Avvalgi savollarning ixcham konteksti, boshqa yordamchi bilan
+   o'tgan suhbatdan tegishli kontekst va oxirgi savolni qaytarish.
+   Hujjat/rasm va bulut javoblari oddiy kontekstga qo'shilmaydi.
+7. Birinchi javob, umumiy vaqt, Ollama qaytarsa model yuklanish
+   va token/s o'lchovlarini ko'ring. Ko'rsatkichlar sizning
+   noutbukingizda haqiqiy natijani o'lchaydi, va'da qilingan son emas.
+8. Ovoz matni bo'laklarga ajratiladi: birinchi bo'lak ijro
+   etilayotganda keyingisi tayyorlanadi. TTS matn javobi to'liq
+   tayyor bo'lgach boshlanadi; to'liq parallel speech-to-speech emas.
+9. Chatda Davom ettir / Soddaroq / Misol keltir tugmalari.
+   Ular yangi savolni tayyorlaydi; o'zingiz Yuborish ni bosing.
+   Oxirgi 40 xabar ko'rinadi, avvalgilarni alohida ochish mumkin.
+10. V6 sozlamalari saqlanadi. V5 Tejamkor / Tezkor standart tanlovlari birinchi migratsiyada
+    FLOW / Tabiiy suhbatga o'zgartiriladi; boshqa tanlovlar saqlanadi.
+    Eski fayllar o'zgarmaydi. Sozlamalarda qayta o'zgartirish mumkin.
+
+JARVIS BILAN YURIB SUHBAT
+- Windows Bluetooth quloqchinini ulang. Settings -> System -> Sound
+  bo'limida mikrofon (Input) va audio (Output) sifatida quloqchinni
+  tanlang. Quloqchinda mikrofon bo'lishi kerak.
+- ABROR AI: yuqoridagi Hands-free tugmasi, ruxsatlar, so'ng gapiring.
+  Model javob beradi, Madina/Sardor gapiradi; undan so'ng mikrofon
+  avtomatik qayta tinglaydi. Qo'lda yozish ham mumkin.
+- Chaqirish rejimi: "Salom, JARVIS" yoki "FRIDAY, tizimni tekshir".
+  Har javobdan keyin 25 soniya ichida keyingi savolni nom aytmasdan
+  berish mumkin. Noutbukda sahifa ochiq, ko'rinib turgan, kompyuter
+  uyquda bo'lmagan va quloqchin Bluetooth masofasida bo'lishi kerak.
+- Gapirayotgan AIni to'xtatish: "Ovoz" stop tugmasi. Tinglashni
+  yopish uchun "To'xtat" deyish (AI gapirmayotganida) yoki Hands-free
+  tugmasini qayta bosing. Mikrofon AI gapirayotganda pauzada.
+- Uydan tashqarida telefon + quloqchin: TELEFON.txt ni o'qing.
+  V7 ichida eski mobil HTTPS veb-ilova va xususiy ko'prik bor.
+  AI hisoblash noutbukda qoladi. Telefon mustaqil lokal model emas.
+
+TEZLIKNI SINASH
+1. Qwen3:1.7b, FLOW, Tabiiy suhbat tanlang. Boshqa og'ir
+   dasturlarni yoping. Modelni tayyorlash tugmasini bosing.
+2. "Python nima? Ikki jumlada tushuntir." savolini yuboring.
+3. 120 soniya ichida "Bunga bitta sodda misol keltir." deb yozing.
+4. Birinchi javob va Jami vaqtni, token/s ni tekshiring.
+5. Ko'proq RAM kerak bo'lsa Tejamkor profil; sifat muhim bo'lsa
+   O'quv/Dasturchi yoki kuchliroq model (RAM imkon bersa).
+   Oldindan o'lchangan real Windows tezlik natijasi yo'q.
+
+
+UCH YORDAMCHI, BITTA AI
+- JARVIS: kundalik yordamchi (Sardor ovozi).
+- FRIDAY: texnik yordamchi (Madina ovozi).
+- EDITH: vizual yordamchi (Madina, biroz boshqacha ohang).
+- Sozlamalarda barchasi uchun Madina ovozini ham tanlash mumkin.
+- Uchala yordamchi bitta Qwen modelidan foydalanadi, alohida
+  xarakter va ko'rsatmalar bilan. Film ovozlari emas.
+
+OVOZLI CHAQIRISH
+1. Dasturda Chaqirish tugmasini bosing, mikrofon va audio xizmati
+   haqidagi rozilikni o'qing va kerak bo'lsa tasdiqlang.
+2. Chrome/Edge mikrofon ruxsatini bering.
+3. "Salom, JARVIS" deb ayting. Javob tugagach, 25 soniya ichida
+   savolingizni ayting. Har javobdan keyin 25 soniyalik davom
+   etish oynasi qayta ochiladi. Yangi chaqiriq ham mumkin.
+4. "FRIDAY, tizimni tekshir" - haqiqiy CPU/RAM/disk ma'lumotlari.
+5. "Salom, EDITH" - vizual yordamchi; keyin
+   "Kameradagi obyektni aniqlab ber" - kamera dialogini ochadi.
+6. "To'xtat" yoki Chaqirish tugmasini qayta bosish tinglashni yopadi.
+   Ovoz tanish ishlamasa, shu buyruqlarni chatga yozing.
+Tinglash faqat dastur ochiq va ko'rinib turganida, siz yoqqaningizdan
+so'ng ishlaydi; yashirin kuzatuv yo'q. SpeechRecognition brauzer
+va internetga bog'liq, o'zbekcha tanish sifati kafolatlanmaydi.
+Ovozli javob uchun edge-tts va internet talab etiladi.
+
+EDITH RASM TAHLILI (IXTIYORIY)
+- EDITH rejimini tanlang, kamera/rasm dialogini oching.
+- Moondream modeli (~1.7 GB) alohida yuklanadi:
+  EDITH_MODEL_YUKLASH.bat yoki dialogdagi model yuklash tugmasi.
+- Rasmni tanlang yoki ruxsat bilan bitta kamera kadrini oling.
+- Rasmni ko'rib chiqing, tahlilga rozilik bering.
+- Kamera kadr olingach to'xtaydi. Rasm lokal Ollama modeliga
+  yuboriladi, tashqi xizmatga emas. Chatda faqat matn saqlanadi.
+- EDITH haqiqiy odamning kimligini aniqlamaydi va uzluksiz
+  kamera nazoratini amalga oshirmaydi. Kichik model xato qilishi,
+  inglizcha javob berishi yoki 8 GB RAM'da sekin ishlashi mumkin.
+- Text modelini RAM'dan chiqarishga uriniladi; vision model ham
+  ish tugagach chiqariladi. Bir vaqtda uchta katta model yo'q.
+
+1. O'RNATISH
+- Avval v5.0 yoki undan eski ABROR AI dasturidagi Chiqish tugmasini
+  bosing va terminalni yoping.
+- ZIP arxivni Extract All orqali to'liq yangi papkaga chiqaring.
+- START_V7.bat ni ikki marta bosing.
+- Oldingi Python 3.10+, Ollama va qwen3:1.7b modeli ishlatiladi.
+  Qayta model yuklash shart emas, agar u Ollama'da mavjud bo'lsa.
+- Chrome yoki Edge app rejimida alohida oyna ochiladi. Zarur bo'lsa
+  START_BROWSER.bat orqali oddiy brauzer oynasida ishlating.
+- SETUP_OPTIONAL.bat Madina onlayn ovozi va Unicode PDF uchun
+  ixtiyoriy paketlar o'rnatadi. Internet kerak.
+
+2. WINDOWS EXE YIG'ISH
+- BUILD_STANDALONE_EXE.bat -> Y tugmasi -> kuting.
+- Muvaffaqiyatli yig'ilsa: dist\ABROR_AI_v7.exe
+- EXE Python va kerakli Python kutubxonalarini o'z ichiga oladi.
+  Ollama/model va Chrome/Edge yoki standart brauzer alohida qoladi.
+- Imzolanmagan EXE yangi Windows obro' tekshiruvida ogohlantirish
+  chiqarishi mumkin. Himoyani o'chirmang; START_V7.bat ishlating.
+- Bu paket tayyor standalone EXE emas: avvalgi versiya kabi
+  Windows kompyuteringizning o'zida EXE yaratish skripti berildi.
+
+3. V4 NEXUS IMKONIYATLARI SAQLANGAN
+- Yangi ko'k-yashil animatsiyali boshqaruv markazi, uy oynasida
+  hujjatlar, vazifalar va xotira soni, diqqat rejimi.
+- Javob uslubi: Tabiiy suhbat / Tezkor / O'quv / Dasturchi. Yuqoridagi tanlov
+  AIga yuboriladigan ko'rsatmani o'zgartiradi.
+- O'zbekcha javob uchun ixcham prompt va misol. Oldingi anti-repeat
+  mexanizmi saqlangan: takrorlash aniqlansa bir marta qayta urinish.
+  Hali takrorlansa, takroriy qismi kesilib ogohlantirish qo'yiladi.
+  Qwen kabi kichik modelning sifatiga kafolat yo'q.
+- Javob davomiyligi va token/s (agar Ollama metrikani qaytarsa).
+  "Qayta so'rash" eski savolni matn maydoniga kiritadi; yangi
+  javob alohida saqlanadi, eski javob o'chirilmaydi. Biriktirilgan
+  faylni qaytadan tanlang.
+- To'xtatish tugmasi Ollama oqimining lokal ulanishini uzadi.
+  Internet qidiruvi hali davom etayotgan bo'lsa, uning kutish
+  muddati tugagach bekor qilinishi mumkin. Tugallanmagan chat
+  diskka saqlanmaydi. Masofaviy server hisoblashni darhol
+  to'xtatishini kafolatlab bo'lmaydi.
+- Diagnostika: Ollama ulanishi, tanlangan model mavjudligi,
+  RAM, disk, Python, Madina/Unicode PDF kutubxonalari.
+- RAM 80% dan ko'p band bo'lsa ogohlantirish. FLOW standarti;
+  Tejamkor profil modelni har javobdan keyin chiqaradi.
+  Muvozanatli va Batafsil profillari ko'proq kontekst ishlatadi.
+
+4. MODELSIZ AQILLI BUYRUQLAR
+Ollama ulanmaganida ham quyidagi yozma buyruqlar ishlaydi:
+  Hisobla: (125 + 75) / 4
+  Hisobla: 15% i 240
+  Hisobla: sqrt(144)
+  Bugungi vazifalar
+  Vazifalarim
+  Xotiram
+  Soat necha
+  Buyruqlar
+  Qandaysan / Rahmat / Oldingi savolim nima
+  Oxirgi javobni takrorla
+Hisoblashda + - * / // % ^ yoki **, qavs, pi, e, sqrt, sin,
+cos, tan, log (10 asos), ln, abs, round mavjud. Trigonometrik
+funksiyalar radian ishlatadi. Kod bajarilmaydi; murakkab va
+haddan tashqari katta ifodalar cheklangan.
+
+5. BILIM KUTUBXONASI
+- Chapdagi "Bilim kutubxonasi" -> "Hujjat yuklash".
+- PDF, DOCX, XLSX, TXT, MD, CSV (10 MB gacha). Eski DOC/XLS,
+  parolli PDF va skanerlangan PDF/OCR qo'llanmaydi.
+- "Bilim kutubxonasiga saqlash" tugmasini bosing. 20 hujjatgacha,
+  har biridan 50 000 belgigacha ajratilgan matn saqlanadi.
+- "Parchalarni qidirish": kalit so'z asosidagi lokal qidiruv,
+  Ollama talab qilmaydi. Hujjatdagi eng mos parchalar ko'rsatiladi.
+- "Kutubxonadan AI bilan so'rash" yoki chatdagi Kutubxona tugmasi:
+  lokal model savolga mos 4 tagacha parcha va manba nomlarini
+  oladi. "Om qonuni formulasi nima?" kabi aniq savol bering.
+  AI javobining pastidagi [H1] manba parchalarini ochib tekshiring.
+  Parcha raqami PDF bet raqami emas. Qidiruv kalit so'zga asoslanadi,
+  barcha savolda to'liq hujjatni bilmaydi va AI xato qilishi mumkin.
+- Bir savolda kutubxona yoki biriktirilgan bitta hujjatni tanlang.
+  Kutubxona Bulut AI / Internet rejimlari bilan bir vaqtda ishlamaydi.
+- Kutubxonadan o'chirish asl faylga tegmaydi; oldin chatlarda
+  saqlangan parcha va zaxira nusxalarida matn qolishi mumkin.
+
+6. MADINA OVOZI, DASTURLAR, REJA
+- Madina standart onlayn ovoz. Microsoft ovoz xizmatiga javob
+  matni yuboriladi; alohida rozilik kerak. Internet va edge-tts
+  talab etiladi. O'zbekcha tovush sifati xizmatga bog'liq.
+- Mikrofon brauzerning SpeechRecognition imkoniyatidan foydalanadi.
+  Ovozni tanish uchun audio tashqi xizmatga yuborilishi mumkin.
+  Jonli va uyg'otish iborasi faqat ochiq sahifada ishlaydi.
+  Dialog ochiq yoki sahifa yashirin bo'lsa tinglash pauzalanadi.
+  "Salom, JARVIS" -> javobdan so'ng 25 soniya ichida savol ayting.
+- "Kalkulyatorni och", "Bloknotni och", "Brauzerni och" kabi
+  Windows vositalari faqat ruxsat bilan ochiladi. Erkin terminal
+  buyrug'i yoki AI tomonidan kod bajarish yo'q.
+- "Eslab qol: Men Python o'rganaman" -> tasdiqlab xotiraga yozing.
+- "Eslatma: Darsga tayyorlanish" -> sana/vaqtni tanlang.
+  Bildirishnomalar faqat ABROR AI oynasi ochiq bo'lsa ishlaydi.
+- AI javobida Fayl tugmasi yoki Fayl yaratish bo'limi orqali
+  DOCX, XLSX, PDF, TXT, MD, CSV, PY, CPP, JS, HTML, CSS, JSON,
+  SQL formatlarini yarating. Kod fayllari faqat yuklanadi,
+  avtomatik bajarilmaydi. Excel formulalari matn bo'lib qoladi.
+
+7. INTERNET VA BULUT AI
+- Internet tugmasi faqat savol matnini DuckDuckGo/Wikipedia
+  qidiruviga yuboradi; topilgan ommaviy natijalar chatda ko'rinadi.
+  Provayder javob bermasligi mumkin, manbani tekshiring.
+- Bulut AI boshqa rejim: Ollama hisobiga kirish, internet va hisob
+  limiti talab etadi. CMD: ollama signin
+  Sozlamalardan bulut modelining amaldagi nomini tanlang.
+  Avvalgi v3.1 bulut modeli tanlovi saqlanadi. Bulut model mavjudligi,
+  limitlar va xarajat Ollama hisobiga bog'liq.
+- Har bir bulut savolida tasdiq so'raladi. Xotira, suhbat tarixi va
+  hujjatlar bulutga avtomatik yuborilmaydi; savol va ixtiyoriy
+  ommaviy qidiruv natijalari yuboriladi.
+- Standart rejim lokal. Madina/Internet/Bulut alohida yoqiladi.
+
+8. MAXFIYLIK VA ZAXIRA
+- Avtomatik migratsiya: birinchi ishga tushirishda v5 -> v4 -> v3.1 -> v3 ->
+  v2 ma'lumotlari nusxalanadi. Eski fayllar o'zgarmaydi.
+- Yangi holat fayli: %LOCALAPPDATA%\ABROR_AI\state_v7.json.
+  Chatlar, xotira, vazifalar va hujjat matnlari diskda oddiy
+  JSON, shifrlanmagan. Muhim sirlardan ehtiyot bo'ling.
+- Maxfiylik va zaxira -> Barcha ma'lumotlarning JSON zaxirasi.
+  Zaxirada shaxsiy ma'lumotlar va kutubxona matnlari saqlanadi.
+- "Zaxiradan import qilish" v7, v6, v5 va v4 zaxiralaridan yetishmayotgan yangi
+  yozuvlarni qo'shadi; mavjud ID va hujjatlar ustidan yozmaydi,
+  sozlamalarni almashtirmaydi. Import 10 MB gacha.
+- Dastur yopilganida mikrofon, AI, telefon ko'prigi va eslatmalar ishlamaydi.
+- Lokal API faqat 127.0.0.1 orqali, sessiya tokeni bilan ishlaydi.
+  Ushbu loyiha antivirus/Windows xavfsizlik tizimini almashtirmaydi.
+
+SINOV SAVOLLARI
+1. Hisobla: 15% i 240        -> 36
+2. Python nima? 3 ta sodda gap va bitta misol yoz.
+3. PDF yoki TXT hujjat qo'shing va undan ma'lum kalit so'zni izlang.
+4. Diagnostika -> RAM, model va ovoz paketlarini ko'ring.
+
+SINOV.txt faylida tekshiruv natijalari va hali Windows'da
+sinash kerak bo'lgan qismlar keltirilgan.

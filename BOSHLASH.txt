@@ -1,0 +1,145 @@
+ABROR AI v7.0 — MOBILITY
+Abrorbek uchun shaxsiy JARVIS / FRIDAY / EDITH
+================================================
+
+Bu paket V6 FLOW ustiga yangi Android native ilovasi,
+lokal o'zbekcha nutqni tanish va shaxsiy bulut ko'prigini qo'shadi.
+Windows 11, Intel grafikasi, 8 GB RAM, Qwen3:1.7b saqlanadi.
+Android ilovasining manba kodi bor; tayyor APK/EXE YO'Q.
+Ularni quyidagi ko'rsatma bo'yicha o'zingiz yig'asiz.
+Oldingi V6 fayllaringizni o'chirmang. V7 ma'lumotni yangi
+state_v7.json faylga o'qib ko'chiradi.
+
+1. WINDOWS
+- ZIP ni to'liq yangi papkaga chiqaring.
+- Oldingi ABROR AI oynalari va terminallarini yoping.
+- Ollama ishlayotgan bo'lsin. Oldin yuklangan qwen3:1.7b yetarli.
+- START_V7.bat orqali desktop rejimni oching.
+- Sozlamalarda FLOW / Tabiiy suhbatni tanlang.
+- EXE xohlasangiz BUILD_STANDALONE_EXE.bat ni ishga tushiring.
+  Natija dist\ABROR_AI_v7.exe. Windows himoyasini o'chirmang.
+  EXE Windows tekst/web rejimiga; native Android lokal STT uchun
+  quyidagi alohida Python muhiti kerak.
+
+2. ANDROID APK YIG'ISH (BIR MARTA)
+- Android Studio: https://developer.android.com/studio
+- Android telefon: Android 8+ (API 26), yangi Android 11+ tavsiya.
+- Android Studio SDK Manager -> Android 15 / API 35 ni o'rnating.
+- JDK 17 yoki Studio ichidagi mos JDKni tanlang.
+- Loyiha AGP 8.7.3 va Gradle 8.9 uchun yozilgan.
+  https://gradle.org/releases/ dan Gradle 8.9 zip ni oling.
+  ZIP ni masalan C:\Gradle\gradle-8.9 ga chiqaring.
+- CMD ni ushbu paket ichida Android papkasida oching:
+    "C:\Gradle\gradle-8.9\bin\gradle.bat" wrapper --gradle-version 8.9
+  (JDK 17 JAVA_HOME muhit o'zgaruvchisi o'rnatilgan bo'lishi kerak.)
+- Android Studio -> Open -> paket ichidagi Android papkasi.
+  Gradle Sync tugashini kuting; Internet kerak.
+- Gradle panelida app -> Tasks -> build -> assembleDebug
+  (yoki terminalda gradlew.bat :app:assembleDebug).
+- Natija:
+    Android\app\build\outputs\apk\debug\app-debug.apk
+- O'zingiz yig'gan APK ni telefoningizga uzating va o'rnating.
+  Yoki USB orqali Android Studio Run tugmasi bilan sinab ko'ring.
+  Android o'rnatish ogohlantirishlarini o'qing. Himoyani o'chirmang.
+- APK yig'ish vaqtida noutbukda Ollama va og'ir dasturlarni
+  yoping. 8 GB RAM sababli Gradle uchun 1536 MB limit tanlangan.
+
+3. LOKAL REJIM — NOUTBUK YOQILGANIDA
+- Python 3.12 x64 ni python.org dan o'rnating (avvalgi Python bilan
+  yonma-yon ishlashi mumkin). CMD: py -3.12 --version.
+- SETUP_ANDROID_VOICE.bat -> Y. Bu alohida .voiceenv yaratadi,
+  faster-whisper, edge-tts va multilingual tiny int8 modelini
+  yuklaydi. Internet va disk bo'sh joy kerak. API kaliti shart emas.
+- START_ANDROID_LOCAL.bat -> terminal ochiq qolsin.
+  Bu V7 desktop va 127.0.0.1:8765 telefon ko'prigini ochadi.
+  Terminalda bir martalik juftlash kodi ko'rinadi.
+- Tailscale ni Windows va Android'ga rasmiy manbadan o'rnating:
+  https://tailscale.com/download
+  Ikkalasida bir shaxsiy tailnet bilan Connected bo'lsin.
+- Tailscale MagicDNS / HTTPS ruxsatini tekshiring.
+- PHONE_PRIVATE_LINK.bat -> 8443 port bo'sh bo'lsa Y ni bosing.
+  Terminaldagi https://...ts.net:8443 manzilni ko'chiring.
+  Bu Tailscale Serve, faqat shaxsiy tailnet. Funnel EMAS.
+- Android ABROR AI ilovasida LOKAL -> shu HTTPS manzilni va
+  noutbuk terminalidagi kodni kiriting -> Juftlash.
+- Noutbuk internetga ulangan, yoqilgan va uyquga ketmagan bo'lsin.
+  Mikrofon audiosi tanish uchun noutbukga boradi. AI yozma
+  javobi lokal; Madina ovozi onlayn xizmat orqali yaratiladi.
+- Tiny nutq modelining o'zbekcha aniqligi cheklangan bo'lishi
+  mumkin. Agar yetarli RAM bo'lsa CMD da:
+    set ABROR_STT_MODEL=base
+    START_ANDROID_LOCAL.bat
+  Bu kattaroq modelni yuklashi va sekinlashtirishi mumkin.
+  8 GB uchun tiny tavsiya. Bir vaqtda ikki AI savoli ishlamaydi.
+
+4. BULUT REJIMI — NOUTBUK O'CHIRILGANIDA HAM
+- cloud_relay/README.md ni o'qing. Shaxsiy HTTPS serverga relay
+  joylashtiriladi. Hosting hisobi va OpenAI API hisobi/billing
+  kerak bo'lishi mumkin. ChatGPT obunasi API to'lovini qoplamaydi.
+- API kalitini TELEFONGA yoki chatga qo'ymang. Hosting Secrets /
+  Environment Variables ichida OPENAI_API_KEY saqlanadi.
+- ABROR_PAIR_CODE uchun 16–80 belgili tasodifiy kod yarating.
+- Hosting sertifikatli HTTPS manzil beradi. Android -> BULUT
+  -> https://server-manzili -> juftlash kodi.
+- Noutbuk o'chiq bo'lsa ham server va internet faol bo'lsa ishlaydi.
+  Bulut lokal Ollama'ga, Windows fayllariga yoki kameraga kira
+  olmaydi. Bulut va lokal chat tarixi alohida. Harakatlar o'rtasida
+  avtomatik o'tish yo'q: tinglashni to'xtatib, ulanishni uzib,
+  kerakli rejimga qayta juftlang. Hech qanday avtomatik pulli fallback yo'q.
+- Bulut relay kunlik so'rov limiti bor, lekin bu xarajat kafolati
+  emas. API hisobida foydalanish limitlari va billingni tekshiring.
+
+5. YURIB SUHBAT
+- Bluetooth mikrofonli quloqchinni telefonga ulang. Avval media
+  va qo'ng'iroq ovozi to'g'ri quloqchindan chiqishini tekshiring.
+- Ilovada JARVIS / FRIDAY / EDITH tanlang.
+- "Jonli suhbat" -> rozilik va Android mikrofon, bildirishnoma,
+  kerak bo'lsa yaqin qurilmalar (Bluetooth) ruxsatlarini bering.
+- "Salom, JARVIS" tugmasi chaqirish rejimini yoqadi. Ayting:
+    Salom, JARVIS!
+    Bugun darslarimni qanday rejalashtirsam bo'ladi?
+    Buni soddaroq tushuntir.
+    FRIDAY, tizimni tekshir. (faqat lokal rejimda tizim)
+    Suhbatni to'xtat.
+- Chaqirish rejimida har bir ovozli javobdan so'ng 45 soniya
+  ichida nomsiz savol beriladi. Muddati o'tsa yana chaqiring.
+- Mikrofon energiya detektori sukunatni o'tkazadi; aniqlangan
+  gaplar STT serveriga yuboriladi, hatto uyg'otuvchi so'zni
+  tekshirish uchun ham. Bu telefon ichida offline wake-word emas.
+  Atrofingizdagi odamlar roziligiga e'tibor bering.
+- Gap tugagach audio -> STT -> AI matn -> Madina TTS -> ijro.
+  AI gapirganda mikrofon pauza bo'ladi; parallel full-duplex emas.
+  Javob matni tayyor bo'lgandan keyin audio bo'laklar ijro etiladi.
+- Ekranni qulflab sinang. Android foreground service va
+  doimiy bildirishnoma ishlatiladi. Telefon ishlab chiqaruvchisi,
+  OS, battery policy va Bluetooth profili sababli natija farq
+  qilishi mumkin. Ilovani majburan yopish/to'xtatish mikrofonni
+  o'chiradi. Yangi sessiya uchun ilovani qayta oching.
+- 30 daqiqalik sessiya (batareya/maxfiylik uchun). To'xtatish
+  tugmasi yoki bildirishnomadagi To'xtatish orqali oldin tugating.
+  Bildirishnomadagi Ovozni o'tkazish tugmasi TTS'ni o'tkazadi.
+- JARVIS, FRIDAY, EDITH mobil javoblari uchun Madina ovozi.
+  Bu kinodagi original ovozlar EMAS.
+
+6. SINAB KO'RISH
+- Avval yozma "Salom", keyin ovozli. Quloqchin + qulf ekran
+  holatini sinang. 5 daqiqadan keyin qayta savol bering.
+- Lokal rejim noutbuk uyquda/o'chiq paytida ishlamasligi kerak.
+  Cloud rejimni ulangan server bilan alohida tekshiring.
+- Internet o'chsa xizmat xato ko'rsatib tinglashni to'xtatadi.
+  Mikrofon faqat ruxsat berilgan faol sessiyada ishlaydi.
+- Haqiqiy Android qurilma va Windowsda sinov o'tkazilmagan.
+  Agar build yoki ovozda xato chiqsa, xato rasmini yuboring.
+  Lokal test natijalari SINOV.txt ichida.
+
+7. MAXFIYLIK
+- HTTPS sertifikatini tekshirish majburiy; shifrlanmagan IP emas.
+- Telefon juftlash tokeni faqat RAMda; qayta ishga tushirishda
+  yangi juftlash talab qilinadi. Ulanishni uzish tokenni bekor qiladi.
+- Mikrofon WAV serverda saqlanmaydi. TTS MP3 vaqtincha Android
+  cache'da yoziladi va ijro tugagach o'chiriladi. Crash holatida
+  vaqtinchalik cache qolishi mumkin; Settings > Apps > Clear cache.
+- Lokal suhbat noutbukda; bulut suhbat shaxsiy serverda saqlanadi.
+  Bulut xostiga maxfiy fayl/parol/kalit yubormang.
+- V7 filmdagidek hamma narsani bajara olmaydi. Bu amaliy,
+  kengaytiriladigan shaxsiy ovozli AI prototipi.

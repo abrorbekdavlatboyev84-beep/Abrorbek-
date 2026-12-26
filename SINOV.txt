@@ -1,0 +1,23 @@
+ABROR AI v7.0 MOBILITY — SINOV NATIJALARI
+=========================================
+Ushbu paket tayyorlangan Linux muhitida:
+* 23 ta Python regressiya testi: PASS.
+* 3 ta yangi ovoz/API integratsiya testi: PASS (mock STT va upstream).
+* V6 dan saqlangan JavaScript UI mock sinovlari: PASS.
+* Python compileall va Android XML sintaksisi: PASS.
+* Android Java kodiga test manbasi qo'shildi, lekin JDK/Android SDK/
+  Gradle mavjud emasligi sababli Java/Android build bajarilmadi.
+* Windows EXE ham ushbu muhitda yig'ilmadi, .bat orqali yig'iladi.
+
+Haqiqiy Ollama modeli, internet STT va Madina TTS, Windows 11,
+Android mikrofon/BT, qulflangan ekran, Tailscale va cloud-host
+sinovlari bu muhitda o'tkazilmagan. Javob kechikishi o'lchanmagan.
+Cloud API haqiqiy so'rovi yuborilmagan (xarajat qilinmagan).
+
+Qayta test:
+  python tests/test_v7.py
+  python tests/test_mobility.py
+  node tests/test_ui.js
+
+Android SDK bilan :app:assembleDebug va haqiqiy telefon sinovi
+uchun BOSHLASH.txt dagi ro'yxatdan foydalaning.

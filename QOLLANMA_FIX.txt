@@ -1,0 +1,21 @@
+ABROR AI v7.0 FIX
+=================
+Windows: ABROR_AI_v7_FIX.exe faylini oching. Dastur Pythonni
+ichida olib keladi. Ollama alohida kerak (ollama.com/download).
+Ollama ishga tushirish tugmasini bosing; qwen3:1.7b ni tanlang.
+Avval qwen3:1.7b yuklangan bo'lsa, qayta yuklash shart emas.
+Salom, JARVIS deb yozib sinang. Offline salom ishlashi kerak.
+Lokal nutq modelini tayyorlash tugmasini bosing; birinchi marta
+internetdan kichik Whisper modeli yuklanadi. Madina ovozi uchun
+internet va ruxsat kerak. Mikrofonni Chrome/Edge app oynasida
+ruxsat bering. Javoblar navbat bilan ketadi.
+Android: ABROR_AI_v7_FIX.apk imzolangan DEBUG sinov ilovasi.
+Telefon va noutbukda Tailscale'ni rasmiy manbadan o'rnating.
+Bitta hisobga ulaning, Windows EXE'ni oching; Android ulanishi
+tugmasida kod ko'rinadi. PHONE_PRIVATE_LINK.bat ni ishlating.
+Tailscale Serve manzilini ilovaga kiriting va juftlang.
+HTTPS ogohlantirishi bo'lsa davom etmang; Funnel ishlatmang.
+Bulut rejimi uchun cloud_relay/README.md dagi shaxsiy HTTPS host
+va OpenAI API hisobini sozlash talab qilinadi; kalit telefonda emas.
+Ovozli model va Ollama javobi tezligi noutbukingizga bog'liq.
+Haqiqiy quloqchin, mikrofon va ekran qulfi sinovi alohida kerak.

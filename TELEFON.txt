@@ -1,0 +1,99 @@
+DIQQAT: Bu eski mobil brauzer rejimi. Yangi native Android uchun BOSHLASH.txt.
+
+ABROR AI v7.0 — OLDINGI VEB TELEFON REJIMI
+=================================
+Android yoki iPhone orqali ovozli/yozma suhbat uchun
+mobil brauzerga mos veb-ilova. Bu mustaqil APK yoki iOS
+native ilovasi emas. Mos brauzerda bosh ekran ikonasi
+sifatida qo'shilishi mumkin.
+
+QANDAY ISHLAYDI?
+Telefon + Bluetooth quloqchin -> xususiy HTTPS/Tailscale
+-> noutbukdagi ABROR AI -> lokal Ollama modeli -> javob.
+Madina ovozi ixtiyoriy onlayn TTS orqali noutbukda olinadi.
+Noutbuk yoqilgan, uyquga ketmagan, Ollama va ABROR AI ishlayotgan,
+ikkala qurilmada internet va Tailscale aloqasi faol bo'lishi zarur.
+Telefon alohida diskret GPU yoki Qwen modelini yuklab olmaydi.
+Bitta model ishlaydi: desktop va telefon parallel savol yuborsa,
+ikkinchi savol "band" xabarini olishi mumkin.
+
+1. TELEFONNI VA NOUTBUKNI ULANISHGA TAYYORLASH
+- Rasmiy Tailscale dasturini Windows va telefoningizga o'rnating:
+  https://tailscale.com/download
+- Ikkala qurilmangizda bir xil shaxsiy hisob/tailnetga kiring.
+- Tailscale ikkala qurilmada ham Connected bo'lsin.
+- MagicDNS va HTTPS certificates yoqilgan bo'lishi kerak.
+  Tailscale Serve so'rasa, rasmiy hisob sozlamalarida tasdiqlang.
+  Tashqi xizmat hisobiga va aloqa shartlariga bog'liq bo'lishi mumkin.
+  Docs: https://tailscale.com/docs/features/tailscale-serve
+
+2. NOUTBUKDA
+- Avval eski ABROR AI oynasini va terminalini yoping.
+- START_PHONE.bat ni oching, terminal ham ochiq qolsin.
+- Terminal PRIVATE PHONE BRIDGE va Pairing code: XXXX-XXXX-XXXX
+  kabi 12 belgili kod ko'rsatadi. Kodni begonalarga bermang.
+- Odatdagi Windows oynasi ham ochiladi. Telefon uchun Ollama
+  qwen3:1.7b modelini ishlatish tavsiya.
+
+3. XUSUSIY HTTPS ALOQASINI ISHGA TUSHIRISH
+- PHONE_PRIVATE_LINK.bat ni alohida ishga tushiring.
+- Unda mavjud Tailscale Serve holati ko'rsatiladi. 8443 portida
+  boshqa xizmat bo'lmasa va rozimisiz Y ni bosing.
+- Skript quyidagi rasmiy buyruqni ishga tushiradi:
+    tailscale serve --https=8443 8765
+- Terminalda https://...ts.net:8443/ ko'rinishidagi URL chiqadi.
+  Aniq URL noutbuk nomi va tailnetga bog'liq. Uni telefonda oching.
+- Bu Serve (FAQAT shaxsiy tailnet) bo'lishi kerak. Funnel ishlatmang!
+  Router port forwarding, 0.0.0.0 server, firewall/Defender himoyasini
+  o'chirish talab etilmaydi. Ochiq internetga chiqarmang.
+- 8443 port allaqachon ishlatilsa, buyruqni bajarmang; boshqa
+  xususiy portni tanlash uchun yordam so'rang.
+- Tailscale Serve terminalini yopish yoki Ctrl+C bosish ulanishni
+  to'xtatadi. START_PHONE terminalini yopish barcha sessiyalarni
+  bekor qiladi. "Ulanishni uzish" bitta telefon sessiyasini bekor qiladi.
+
+4. TELEFONDA
+- Brauzerda haqiqiy HTTPS URL ni oching. TLS ogohlantirish bo'lsa
+  davom etmang; Tailscale HTTPS sozlamalarini tekshiring.
+- Noutbukdagi 12 belgili kodni kiriting va Juftlash.
+- JARVIS / FRIDAY / EDITH tanlang, yozma savol yuboring.
+- Quloqchin telefon bilan Bluetooth orqali ulangan bo'lsin.
+- Jonli suhbat -> mikrofon va ovoz xizmatlariga rozilik -> gapiring.
+  Dastur javobni matn qilib oladi, Madina ovozi (yoqilgan bo'lsa)
+  o'qiydi, so'ng mikrofon qayta tinglaydi.
+- Chaqirish rejimida "Salom, JARVIS" yoki "FRIDAY, tizimni tekshir".
+  Har javobdan so'ng 25 soniya ichida davom savolini ayting.
+- Ovozli javob yoqish ixtiyoriy; 1200 belgigacha ovozga aylantiriladi.
+  Model javobini kutgach ovoz boshlanadi. Mikrofon o'sha vaqtda pauza.
+- Android Chrome/Edge yoki iPhone Safari'da yozma chat ishlashi
+  kerak; Web Speech ovoz tanish imkoniyati brauzer, til, internet
+  va mikrofon ruxsatiga bog'liq. Haqiqiy qurilmalarda tekshirilmagan.
+  Mikrofon yoki audio ishlamasa yozma chatdan foydalaning.
+- Brauzer menyusida Add to Home Screen / Install mavjud bo'lsa,
+  bosh ekranga JARVIS ikonasi qo'shishingiz mumkin.
+- Ekran qulflanganida, ilova fon rejimida yoki yopilganda mikrofon
+  davom etmaydi. Har doim yashirin tinglash amalga oshirilmaydi.
+
+5. XAVFSIZLIK
+- Alohida telefon porti faqat 127.0.0.1:8765 ga bog'langan.
+- Tailscale Serve xususiy HTTPS; o'z hisobingizdan foydalaning.
+- 12 belgili tasodifiy kod + 8 soatlik tasodifiy sessiya tokeni;
+  token URL ga qo'shilmaydi. 10 ta juftlash urinish/minut.
+- Telefon portida desktop dasturlarini ochish, fayllarni ko'rish,
+  kamera, shell va sozlamalar API'lari mavjud emas.
+- Telefon suhbatlari ABROR AI'da alohida bir suhbatda saqlanadi.
+  Desktop sahifasini F5 bilan yangilab o'sha suhbatni topish mumkin.
+  Telefon AI lokal shaxsiy xotiradan foydalanishi mumkin (yoqilgan bo'lsa).
+- Internet qidiruvi va Madina ovozi uchun alohida rozilik kerak.
+  Chat matni lokal diskda saqlanadi, shifrlanmagan. Telefonning
+  tokeni sessionStorage da; mobil chat serverda qoladi.
+- Haqiqiy Tailscale ulanishi, mobil brauzer va Bluetooth ovozi
+  bu sinov muhitida tekshirilmagan; avval uyda sinab ko'ring.
+
+FOYDALANISH NAMUNASI
+"Salom, JARVIS"
+"Bugungi vazifalarimni ayt."
+"Men ertaga imtihonga qanday tayyorlanay?"
+"FRIDAY, tizimni tekshir"
+"Oldingi savolim nima"
+"EDITH, Python loyiham bo'yicha maslahat ber"

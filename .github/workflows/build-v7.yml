@@ -1,0 +1,79 @@
+name: ABROR AI v7 FIX - EXE and APK
+on:
+  push:
+    branches: [v7-fix]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install runtime and build dependencies
+        run: python -m pip install -r requirements-windows.txt
+      - name: Test backend and UI
+        run: |
+          python tests/test_v7.py
+          python tests/test_mobility.py
+          python tests/test_fixes.py
+          node tests/test_ui.js
+      - name: Build Windows single EXE
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --console --name ABROR_AI_v7_FIX --add-data "source/interface.html;." --add-data "source/mobile.html;." --add-data "source/mobile.webmanifest;." --add-data "source/mobile_sw.js;." --add-data "source/mobile_192.png;." --add-data "source/mobile_512.png;." --collect-all pypdf --collect-all reportlab --collect-all edge_tts --collect-all faster_whisper --collect-all ctranslate2 --collect-all av --collect-all huggingface_hub --collect-all tokenizers --collect-all onnxruntime --copy-metadata faster-whisper source/main.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run compiled EXE smoke test
+        shell: pwsh
+        run: |
+          & .\dist\ABROR_AI_v7_FIX.exe --self-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/smoke_exe.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ABROR_AI_v7_FIX_Windows
+          path: |
+            dist/ABROR_AI_v7_FIX.exe
+            QOLLANMA_FIX.txt
+            PHONE_PRIVATE_LINK.bat
+          if-no-files-found: error
+          compression-level: 0
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Test native voice turn logic
+        run: |
+          mkdir -p java-tests
+          javac -d java-tests Android/app/src/main/java/uz/abror/ai/{VoiceGate,WakeCommand,SpeechChunks}.java Android/tests/CoreTest.java
+          java -cp java-tests CoreTest
+      - name: Compile and sign debug APK
+        run: gradle -p Android :app:assembleDebug --no-daemon
+      - name: Verify APK signature
+        run: |
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose Android/app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p dist
+          cp Android/app/build/outputs/apk/debug/app-debug.apk dist/ABROR_AI_v7_FIX.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ABROR_AI_v7_FIX_Android
+          path: dist/ABROR_AI_v7_FIX.apk
+          if-no-files-found: error
